@@ -1,0 +1,50 @@
+# ── Secrets & credentials (NEVER commit) ─────────────────────────────────────
+.env
+.env.*
+*.credentials*
+*credentials*.csv
+terraform.tfvars
+terraform.tfvars.json
+*.pem
+*.key
+*-service-account*.json
+
+# ── Terraform state & local files ────────────────────────────────────────────
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/*.tfplan
+terraform/.terraform.lock.hcl
+
+# ── Python ───────────────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+.claude/
+*.swp
+*.swo
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Large data files (1.3GB raw dataset — upload to GCS, not git) ────────────
+data/
+
+# ── Cloud Function zip ───────────────────────────────────────────────────────
+cloud_functions/*.zip
+
+# ── Composer local state ─────────────────────────────────────────────────────
+composer/logs/
+composer/plugins/__pycache__/

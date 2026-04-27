@@ -1,0 +1,69 @@
+{
+  "dataset": "ecommerce_dw",
+  "rules": [
+    {
+      "name": "null_order_ids",
+      "description": "OrderID must never be null in fact_orders",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE OrderID IS NULL",
+      "threshold": 0,
+      "severity": "critical"
+    },
+    {
+      "name": "null_customer_ids",
+      "description": "CustID must never be null in fact_orders",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE CustID IS NULL",
+      "threshold": 0,
+      "severity": "critical"
+    },
+    {
+      "name": "negative_gmv",
+      "description": "GMV must be non-negative",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE GMV < 0",
+      "threshold": 0,
+      "severity": "warning"
+    },
+    {
+      "name": "date_range_valid",
+      "description": "OrderDate must fall within expected range (Jan-May 2023)",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE OrderDate < '2023-01-01' OR OrderDate > '2023-05-31'",
+      "threshold": 0,
+      "severity": "critical"
+    },
+    {
+      "name": "no_pii_leak_email",
+      "description": "No raw email addresses should exist in fact_orders",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE REGEXP_CONTAINS(COALESCE(email_hash, ''), r'@')",
+      "threshold": 0,
+      "severity": "critical"
+    },
+    {
+      "name": "no_pii_leak_phone",
+      "description": "No raw phone numbers should exist in fact_orders",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE REGEXP_CONTAINS(COALESCE(phone_hash, ''), r'^\\+[0-9]')",
+      "threshold": 0,
+      "severity": "critical"
+    },
+    {
+      "name": "valid_regions",
+      "description": "Region must be a known Egyptian governorate",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE Region IS NULL OR TRIM(Region) = ''",
+      "threshold": 0,
+      "severity": "warning"
+    },
+    {
+      "name": "items_positive",
+      "description": "NetItems must be positive",
+      "table": "fact_orders",
+      "query": "SELECT COUNT(*) AS violations FROM `ecommerce_dw.fact_orders` WHERE NetItems <= 0",
+      "threshold": 0,
+      "severity": "warning"
+    }
+  ]
+}

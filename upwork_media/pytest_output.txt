@@ -1,0 +1,95 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /home/houta/Projects/gcp_ecommerce/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/houta/Projects/gcp_ecommerce
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 35 items
+
+tests/test_dq_rules.py::TestOrdersDQRules::test_no_null_order_ids PASSED [  2%]
+tests/test_dq_rules.py::TestOrdersDQRules::test_no_null_customer_ids PASSED [  5%]
+tests/test_dq_rules.py::TestOrdersDQRules::test_no_negative_gmv PASSED   [  8%]
+tests/test_dq_rules.py::TestOrdersDQRules::test_valid_date_range PASSED  [ 11%]
+tests/test_dq_rules.py::TestOrdersDQRules::test_no_pii_leak_email PASSED [ 14%]
+tests/test_dq_rules.py::TestOrdersDQRules::test_no_pii_leak_phone PASSED [ 17%]
+tests/test_dq_rules.py::TestOrdersDQRules::test_no_duplicate_order_items PASSED [ 20%]
+tests/test_dq_rules.py::TestOrdersDQRules::test_items_positive PASSED    [ 22%]
+tests/test_dq_rules.py::TestDQRulesConfig::test_rules_file_exists PASSED [ 25%]
+tests/test_dq_rules.py::TestDQRulesConfig::test_all_rules_have_required_fields PASSED [ 28%]
+tests/test_dq_rules.py::TestDQRulesConfig::test_all_severities_valid PASSED [ 31%]
+tests/test_transforms.py::TestParseJsonl::test_parse_orders_jsonl PASSED [ 34%]
+tests/test_transforms.py::TestParseJsonl::test_parse_customers_jsonl PASSED [ 37%]
+tests/test_transforms.py::TestParseJsonl::test_parse_categories_jsonl PASSED [ 40%]
+tests/test_transforms.py::TestParseJsonl::test_parse_vouchers_jsonl PASSED [ 42%]
+tests/test_transforms.py::TestTransformOrders::test_pii_hashing_removes_raw_fields PASSED [ 45%]
+tests/test_transforms.py::TestTransformOrders::test_pii_hashing_deterministic PASSED [ 48%]
+tests/test_transforms.py::TestTransformOrders::test_pii_hashing_case_insensitive PASSED [ 51%]
+tests/test_transforms.py::TestTransformOrders::test_normalize_amounts_casts_to_float PASSED [ 54%]
+tests/test_transforms.py::TestTransformOrders::test_normalize_amounts_none_defaults_to_zero PASSED [ 57%]
+tests/test_transforms.py::TestTransformOrders::test_cast_types_integers PASSED [ 60%]
+tests/test_transforms.py::TestTransformOrders::test_standardize_strings_region PASSED [ 62%]
+tests/test_transforms.py::TestTransformOrders::test_standardize_strings_strips_whitespace PASSED [ 65%]
+tests/test_transforms.py::TestTransformOrders::test_add_partition_fields PASSED [ 68%]
+tests/test_transforms.py::TestTransformOrders::test_add_partition_fields_empty_date PASSED [ 71%]
+tests/test_transforms.py::TestTransformOrders::test_add_partition_fields_invalid_date PASSED [ 74%]
+tests/test_transforms.py::TestTransformOrders::test_dedup_key PASSED     [ 77%]
+tests/test_transforms.py::TestTransformCustomers::test_extract_customer_hashes_pii PASSED [ 80%]
+tests/test_transforms.py::TestTransformCustomers::test_extract_customer_none_email PASSED [ 82%]
+tests/test_transforms.py::TestTransformCategories::test_extract_category_title_cases PASSED [ 85%]
+tests/test_transforms.py::TestTransformVouchers::test_extract_voucher_strips_whitespace PASSED [ 88%]
+tests/test_transforms.py::TestOrdersPipeline::test_orders_pipeline_runs PASSED [ 91%]
+tests/test_transforms.py::TestCustomersPipeline::test_customers_pipeline_runs PASSED [ 94%]
+tests/test_transforms.py::TestCategoriesPipeline::test_categories_pipeline_runs PASSED [ 97%]
+tests/test_transforms.py::TestVouchersPipeline::test_vouchers_pipeline_runs PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/httplib2/auth.py:20
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:20: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+    token = pp.Word(tchar).setName("token")
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:21
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:21: PyparsingDeprecationWarning: 'leaveWhitespace' deprecated - use 'leave_whitespace'
+    token68 = pp.Combine(pp.Word("-._~+/" + pp.nums + pp.alphas) + pp.Optional(pp.Word("=").leaveWhitespace())).setName(
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:21
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:21: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+    token68 = pp.Combine(pp.Word("-._~+/" + pp.nums + pp.alphas) + pp.Optional(pp.Word("=").leaveWhitespace())).setName(
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:25
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:25: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+    quoted_string = pp.dblQuotedString.copy().setName("quoted-string").setParseAction(unquote)
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:25
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:25: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    quoted_string = pp.dblQuotedString.copy().setName("quoted-string").setParseAction(unquote)
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:26
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:26: PyparsingDeprecationWarning: 'setName' deprecated - use 'set_name'
+    auth_param_name = token.copy().setName("auth-param-name").addParseAction(downcaseTokens)
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:26
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:26: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+    auth_param_name = token.copy().setName("auth-param-name").addParseAction(downcaseTokens)
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:28
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:28: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    params = pp.Dict(pp.delimitedList(pp.Group(auth_param)))
+
+.venv/lib/python3.12/site-packages/httplib2/auth.py:34
+  /home/houta/Projects/gcp_ecommerce/.venv/lib/python3.12/site-packages/httplib2/auth.py:34: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    www_authenticate = pp.delimitedList(pp.Group(challenge))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+dataflow/etl/__init__.py                   0      0   100%
+dataflow/etl/transform_categories.py      30      2    93%   73-74
+dataflow/etl/transform_customers.py       31      2    94%   84-85
+dataflow/etl/transform_orders.py          77      2    97%   204-205
+dataflow/etl/transform_vouchers.py        28      2    93%   79-80
+--------------------------------------------------------------------
+TOTAL                                    166      8    95%
+======================== 35 passed, 9 warnings in 3.12s ========================
